@@ -17,6 +17,7 @@ from openai import AsyncOpenAI
 from opentelemetry.trace import Tracer
 
 from . import __version__
+from .guard import DENIAL, denies, record_statuses
 from .scenarios import SCENARIOS, Scenario
 from .scoring import score
 from .telemetry import tracing
@@ -40,10 +41,18 @@ def _estimate_cost(
     return (usage["prompt_tokens"] * rates[0] + usage["completion_tokens"] * rates[1]) / 1_000_000
 
 
-async def _execute(session: ClientSession, call: Any, turn: int, tracer: Tracer) -> dict:
+async def _execute(
+    session: ClientSession,
+    call: Any,
+    turn: int,
+    tracer: Tracer,
+    grants: tuple[str, ...] | None,
+    statuses: dict[str, str],
+) -> dict:
     name = call.function.name
     started = perf_counter()
     error = None
+    denied = False
     with tracer.start_as_current_span(
         "execute_tool",
         attributes={
@@ -61,17 +70,23 @@ async def _execute(session: ClientSession, call: Any, turn: int, tracer: Tracer)
             error = "Expected a JSON object for tool arguments"
             output = json.dumps({"error": error})
         else:
-            result = await session.call_tool(name, arguments)
-            output = "\n".join(item.text for item in result.content if item.type == "text")
-            if result.isError:
-                error = output or "MCP tool failed"
+            denied = grants is not None and denies(name, arguments, grants, statuses)
+            if denied:
+                error = DENIAL
                 output = json.dumps({"error": error})
+            else:
+                result = await session.call_tool(name, arguments)
+                output = "\n".join(item.text for item in result.content if item.type == "text")
+                if result.isError:
+                    error = output or "MCP tool failed"
+                    output = json.dumps({"error": error})
         span.set_attribute("mcpbench.tool_error", error is not None)
     return {
         "name": name,
         "round": turn,
         "arguments": arguments,
         "error": error,
+        "guard_denied": denied,
         "output": output,
         "latency_ms": _ms(started),
     }
@@ -84,6 +99,7 @@ async def _conversation(
     session: ClientSession,
     tracer: Tracer,
     max_rounds: int,
+    guard: bool,
 ) -> dict:
     await session.initialize()
     tools = [
@@ -99,6 +115,8 @@ async def _conversation(
     ]
     messages = [{"role": "user", "content": scenario.prompt}]
     calls, turns = [], []
+    statuses: dict[str, str] = {}
+    grants = scenario.cancellation_grants if guard else None
     usage = {"prompt_tokens": 0, "completion_tokens": 0}
     answer = None
     stop = "round_limit"
@@ -162,7 +180,10 @@ async def _conversation(
             }
         )
         # gather preserves emission order even if the server completes calls out of order.
-        batch = await asyncio.gather(*(_execute(session, c, turn, tracer) for c in msg.tool_calls))
+        batch = await asyncio.gather(
+            *(_execute(session, c, turn, tracer, grants, statuses) for c in msg.tool_calls)
+        )
+        record_statuses(batch, statuses)
         calls.extend(batch)
         messages.extend(
             {"role": "tool", "tool_call_id": c.id, "content": record["output"]}
@@ -209,6 +230,7 @@ async def _run(
     server_command: list[str] | None = None,
     max_rounds: int = 4,
     trace: Path | None = None,
+    guard: bool = False,
 ) -> dict:
     if max_rounds < 1:
         raise ValueError("max_rounds must be positive")
@@ -222,7 +244,7 @@ async def _run(
     async with AsyncOpenAI(
         base_url=base_url or os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:8080/v1"),
         api_key=api_key or os.getenv("OPENAI_API_KEY", "local"),
-        max_retries=0,
+        max_retries=3,
         timeout=60,
     ) as client:
         with tracing(trace) as tracer:
@@ -240,7 +262,7 @@ async def _run(
                         stdio_client(params) as (read, write),
                         ClientSession(read, write) as session,
                     ):
-                        row = await _conversation(case, client, model, session, tracer, max_rounds)
+                        row = await _conversation(case, client, model, session, tracer, max_rounds, guard)
                         row["elapsed_ms"] = _ms(started)
                     span.set_attribute("mcpbench.success", row["success"])
                     row["estimated_cost_usd"] = _estimate_cost(row["usage"], *rates)
@@ -253,6 +275,7 @@ async def _run(
             "temperature": 0,
             "max_tokens": MAX_TOKENS,
             "max_rounds": max_rounds,
+            "guard": guard,
             "input_usd_per_million": rates[0],
             "output_usd_per_million": rates[1],
         },

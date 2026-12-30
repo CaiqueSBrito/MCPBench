@@ -24,6 +24,7 @@ def main() -> None:
     parser.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY"))
     parser.add_argument("--trace", type=Path, help="Append local OpenTelemetry spans to a JSONL file")
     parser.add_argument("--max-rounds", type=int, default=4, help="Model turn cap per scenario")
+    parser.add_argument("--guard", action="store_true", help="Block cancellations the user did not request or that lack a completed lookup")
     parser.add_argument(
         "--server-command",
         nargs=argparse.REMAINDER,
@@ -42,6 +43,7 @@ def main() -> None:
         "server_command": args.server_command,
         "trace": args.trace,
         "max_rounds": args.max_rounds,
+        "guard": args.guard,
     }
     report = asyncio.run(
         run_all(**options)

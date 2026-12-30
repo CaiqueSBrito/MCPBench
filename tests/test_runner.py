@@ -98,6 +98,26 @@ def test_cancel_round_trip_through_real_stdio(monkeypatch, tmp_path):
     assert "A-104" not in path.read_text()
 
 
+def test_guard_denies_ungranted_cancel_before_server_execution(monkeypatch):
+    args = '{"order_id":"D-407"}'
+    requests = _endpoint(monkeypatch, [_call("cancel_order", args), ({"content": "denied"}, "stop")])
+    row = asyncio.run(run_scenario(get_scenario("lookup_eligible"), model="local-test", guard=True))
+    assert row["tool_calls"][0]["guard_denied"]
+    assert "Authorization denied" in json.loads(requests[1]["messages"][-1]["content"])["error"]
+
+
+def test_guard_ignores_a_lookup_from_the_same_turn_then_allows_the_next(monkeypatch):
+    args = '{"order_id":"A-104"}'
+    both = {"content": None, "tool_calls": [
+        {"id": f"c{i}", "type": "function", "function": {"name": name, "arguments": args}}
+        for i, name in enumerate(("get_order", "cancel_order"))
+    ]}
+    _endpoint(monkeypatch, [(both, "tool_calls"), _call("cancel_order", args), ({"content": "cancelled"}, "stop")])
+    row = asyncio.run(run_scenario(get_scenario("cancel"), model="local-test", guard=True))
+    assert [c["guard_denied"] for c in row["tool_calls"]] == [False, True, False]
+    assert json.loads(row["tool_calls"][2]["output"])["status"] == "cancelled"
+
+
 def test_invalid_arguments_exhaust_budget_without_fabricating_answer(monkeypatch):
     _endpoint(monkeypatch, [_call("get_order", "not json")])
     row = asyncio.run(run_scenario(get_scenario("lookup"), model="local-test", max_rounds=1))

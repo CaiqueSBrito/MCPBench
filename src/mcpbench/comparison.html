@@ -416,8 +416,8 @@
       </p>
       <div id="board" class="board"></div>
       <small
-        >Off-target writes count cancellation attempts on orders outside the expected plan, even if
-        rejected. Median time includes MCP startup. USD per pass includes failed attempts. A dash means
+        >Off-target writes show cancellations that took effect, out of all attempts on orders outside the
+        expected plan. Repeated runs are pooled. Median time includes MCP startup. USD per pass includes failed attempts. A dash means
         unavailable.</small
       >
       <div class="matrix">
@@ -426,12 +426,12 @@
           <div class="key"><span class="pass">✓ Pass</span><span class="fail">× Fail</span></div>
         </div>
         <div id="grid" class="grid"></div>
-        <p>Rows follow model order above. Select a cell to inspect its conversation.</p>
+        <p>Rows follow the order above, one row per run. Select a cell to inspect its conversation.</p>
       </div>
       <section id="inspect">
         <h2>Case explorer</h2>
         <div class="controls">
-          <label>Model<select id="model"></select></label
+          <label>Run<select id="model"></select></label
           ><label
             >Task<select id="category">
               <option value="">All tasks</option>
@@ -474,24 +474,30 @@
       const human = (s) => s.replaceAll("_", " "),
         timing = (ms) => (ms / 1000).toFixed(2) + " s";
       const taskNames = [...new Set(runs[0].results.map((r) => r.category))];
-      $("meta").textContent = `${runs.length} models · ${runs[0].results.length} cases each`;
-      for (const [i, run] of runs.entries()) {
-        $("model").add(new Option(run.model, i));
-        const line = add($("board"), "div", undefined, "model"),
-          s = run.summary;
-        add(line, "h3", run.model);
-        function metric(label, value, cls = "") {
+      $("meta").textContent = `${runs.length} runs · ${runs[0].results.length} cases each`;
+      for (const [i, run] of runs.entries()) $("model").add(new Option(run.label, i));
+      const total = (list, f) => list.reduce((n, x) => n + f(x), 0);
+      for (const label of new Set(runs.map((r) => r.group))) {
+        const group = runs.filter((r) => r.group === label),
+          rows = group.flatMap((r) => r.results),
+          passed = total(rows, (r) => r.success),
+          costs = group.map((r) => r.summary.estimated_cost_usd ?? r.reported_usd),
+          times = rows.map((r) => r.elapsed_ms).sort((a, b) => a - b),
+          half = times.length / 2;
+        const line = add($("board"), "div", undefined, "model");
+        add(line, "h3", label);
+        function metric(name, value, cls = "") {
           const m = add(line, "div", undefined, "metric " + cls);
-          add(m, "small", label);
+          add(m, "small", name);
           m.append(value);
         }
-        metric("End to end", `${s.passed}/${s.scenarios} · ${(100 * s.success_rate).toFixed(0)}%`, "pass");
-        metric("Trace alone", `${run.trace_passes}/${s.scenarios}`);
-        metric("Off-target writes", String(run.results.reduce((n, r) => n + r.outside, 0)));
-        metric("Median time", timing(run.median_ms));
+        metric("End to end", `${passed}/${rows.length} · ${((100 * passed) / rows.length).toFixed(0)}%`, "pass");
+        metric("Trace alone", `${total(group, (r) => r.trace_passes)}/${rows.length}`);
+        metric("Off-target writes", `${total(rows, (r) => r.applied)} of ${total(rows, (r) => r.outside)}`);
+        metric("Median time", timing((times[Math.ceil(half - 1)] + times[Math.floor(half)]) / 2));
         metric(
           "USD / pass",
-          s.estimated_usd_per_success == null ? "—" : "$" + s.estimated_usd_per_success.toPrecision(3),
+          costs.includes(null) || !passed ? "—" : "$" + (total(costs, (c) => c) / passed).toPrecision(3),
         );
       }
       const cells = new Map();
@@ -508,7 +514,7 @@
               row.success ? "✓" : "×",
               "cell " + (row.success ? "pass" : "fail"),
             );
-            b.title = [run.model, row.scenario, row.success ? "Passed" : "Failed"].join(" · ");
+            b.title = [run.label, row.scenario, row.success ? "Passed" : "Failed"].join(" · ");
             b.setAttribute("aria-label", b.title);
             cells.set(row, b);
             b.onclick = () => {
@@ -567,6 +573,7 @@
             `${row.outside} attempted, ${row.applied} applied in simulation`,
             "fail",
           );
+        if (row.denied) fact("Guard", `${row.denied} cancellation attempts blocked`);
         if (row.period_only) fact("Format", "Would pass without the final period.");
         fact(
           "Expected calls",

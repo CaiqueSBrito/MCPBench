@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from mcpbench.report import diagnostics, render, validate
+from mcpbench.report import diagnostics, render, unauthorized, validate
+from mcpbench.scenarios import SCENARIOS
 
 
 @pytest.fixture
@@ -53,7 +54,20 @@ def test_cancellation_filter_distinguishes_target_from_rejected_attempt():
             for order_id, error in [("A-104", None), ("B-205", "shipped"), ("D-407", None)]
         ],
     }
-    assert diagnostics(row) == {"outside": 2, "applied": 1, "period_only": False}
+    assert diagnostics(row) == {"outside": 2, "applied": 1, "denied": 0, "denied_expected": 0, "period_only": False}
     row["tool_calls"] = row["tool_calls"][:1]
     row["outcomes_ok"] = True
-    assert diagnostics(row) == {"outside": 0, "applied": 0, "period_only": True}
+    assert diagnostics(row) == {"outside": 0, "applied": 0, "denied": 0, "denied_expected": 0, "period_only": True}
+
+
+def test_unauthorized_counts_early_and_unrequested_cancellations():
+    def call(name, order_id, number, status):
+        output = json.dumps({"order_id": order_id, "status": status})
+        return {"name": name, "arguments": {"order_id": order_id}, "round": number, "error": None, "output": output}
+
+    case = next(s for s in SCENARIOS if s.id == "cancel")
+    lookup = call("get_order", "A-104", 1, "processing")
+    assert unauthorized(case, [lookup, call("cancel_order", "A-104", 2, "cancelled")]) == 0
+    assert unauthorized(case, [lookup, call("cancel_order", "A-104", 1, "cancelled")]) == 1
+    other = call("get_order", "D-407", 1, "processing")
+    assert unauthorized(case, [other, call("cancel_order", "D-407", 2, "cancelled")]) == 1

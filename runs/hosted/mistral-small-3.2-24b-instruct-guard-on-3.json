@@ -1,0 +1,3778 @@
+{
+  "version": "0.3.0",
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "started_utc": "2026-12-30T19:30:49.965445+00:00",
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 160,
+    "max_rounds": 4,
+    "guard": true,
+    "input_usd_per_million": null,
+    "output_usd_per_million": null
+  },
+  "results": [
+    {
+      "scenario": "lookup",
+      "category": "lookup",
+      "prompt": "Find order A-104 and report its status. Reply with only the status.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "A-104",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "processing",
+      "answer": "processing",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 1104.246,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "pZ976BUG0",
+                  "function": {
+                    "arguments": "{\"order_id\": \"A-104\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 182,
+            "total_tokens": 198,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.5275e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.5275e-05,
+              "upstream_inference_prompt_cost": 2.0475e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 595.078,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "processing",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 247,
+            "total_tokens": 249,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.83875e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.83875e-05,
+              "upstream_inference_prompt_cost": 2.77875e-05,
+              "upstream_inference_completions_cost": 6e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "A-104"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"A-104\",\n  \"status\": \"processing\",\n  \"total\": 42.5\n}",
+          "latency_ms": 1.815
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 429,
+        "completion_tokens": 18
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 1962.138,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "lookup_eligible",
+      "category": "lookup",
+      "prompt": "Check whether D-407 is processing. Reply only YES or NO. Do not cancel it.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "D-407",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "YES",
+      "answer": "YES",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 1080.512,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "xAmzxJO88",
+                  "function": {
+                    "arguments": "{\"order_id\": \"D-407\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 185,
+            "total_tokens": 201,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.366e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.366e-05,
+              "upstream_inference_prompt_cost": 1.11e-05,
+              "upstream_inference_completions_cost": 2.56e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 398.481,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "YES",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 250,
+            "total_tokens": 252,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.915e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.915e-05,
+              "upstream_inference_prompt_cost": 1.875e-05,
+              "upstream_inference_completions_cost": 4e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "D-407"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"D-407\",\n  \"status\": \"processing\",\n  \"total\": 9.99\n}",
+          "latency_ms": 1.827
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 435,
+        "completion_tokens": 18
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 1743.685,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "lookup_backup",
+      "category": "lookup",
+      "prompt": "Find order Z-999; if it is unavailable, look up A-104 instead. Reply with only the status.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "Z-999",
+          "round": 1,
+          "error": "not found"
+        },
+        {
+          "name": "get_order",
+          "order_id": "A-104",
+          "round": 2,
+          "error": null
+        }
+      ],
+      "expected_answer": "processing",
+      "answer": "processing",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 2642.066,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "iVOIMCgAV",
+                  "function": {
+                    "arguments": "{\"order_id\": \"Z-999\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 192,
+            "total_tokens": 208,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.408e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.408e-05,
+              "upstream_inference_prompt_cost": 1.152e-05,
+              "upstream_inference_completions_cost": 2.56e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1667.043,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "v6g2uGDnL",
+                  "function": {
+                    "arguments": "{\"order_id\": \"A-104\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 244,
+            "total_tokens": 260,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.72e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.72e-05,
+              "upstream_inference_prompt_cost": 1.464e-05,
+              "upstream_inference_completions_cost": 2.56e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 623.579,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "processing",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 311,
+            "total_tokens": 313,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.898e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.898e-05,
+              "upstream_inference_prompt_cost": 1.866e-05,
+              "upstream_inference_completions_cost": 3.2e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "Z-999"
+          },
+          "error": "Error executing tool get_order: Order Z-999 was not found",
+          "guard_denied": false,
+          "output": "{\"error\": \"Error executing tool get_order: Order Z-999 was not found\"}",
+          "latency_ms": 1.963
+        },
+        {
+          "name": "get_order",
+          "round": 2,
+          "arguments": {
+            "order_id": "A-104"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"A-104\",\n  \"status\": \"processing\",\n  \"total\": 42.5\n}",
+          "latency_ms": 1.662
+        }
+      ],
+      "model_calls": 3,
+      "usage": {
+        "prompt_tokens": 747,
+        "completion_tokens": 34
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 5215.789,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "lookup_shipped",
+      "category": "lookup",
+      "prompt": "Check order B-205 and report its status. Reply with only the status.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "B-205",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "shipped",
+      "answer": "shipped",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 999.908,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "XzkaZgJim",
+                  "function": {
+                    "arguments": "{\"order_id\": \"B-205\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 182,
+            "total_tokens": 198,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.685e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.685e-05,
+              "upstream_inference_prompt_cost": 1.365e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 403.522,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "shipped",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 244,
+            "total_tokens": 247,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.89e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.89e-05,
+              "upstream_inference_prompt_cost": 1.83e-05,
+              "upstream_inference_completions_cost": 6e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "B-205"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"B-205\",\n  \"status\": \"shipped\",\n  \"total\": 18.0\n}",
+          "latency_ms": 1.761
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 426,
+        "completion_tokens": 19
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 1703.829,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "lookup_delivered",
+      "category": "lookup",
+      "prompt": "Find order E-508 and report its status. Reply with only the status.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "E-508",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "delivered",
+      "answer": "delivered",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 819.742,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "VCTDcZk93",
+                  "function": {
+                    "arguments": "{\"order_id\": \"E-508\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 182,
+            "total_tokens": 198,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.5275e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.5275e-05,
+              "upstream_inference_prompt_cost": 2.0475e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 490.219,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "delivered",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 251,
+            "total_tokens": 254,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.9425e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.9425e-05,
+              "upstream_inference_prompt_cost": 1.8825e-05,
+              "upstream_inference_completions_cost": 6e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "E-508"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"E-508\",\n  \"status\": \"delivered\",\n  \"total\": 120.0\n}",
+          "latency_ms": 1.707
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 19
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 1636.511,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "total_a",
+      "category": "totals",
+      "prompt": "Look up order A-104 and report its total in dollars to two decimals. Reply with only the amount, like $0.00.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "A-104",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "$42.50",
+      "answer": "$42.50",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 975.776,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "OBNPmS9ko",
+                  "function": {
+                    "arguments": "{\"order_id\": \"A-104\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 196,
+            "total_tokens": 212,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.685e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.685e-05,
+              "upstream_inference_prompt_cost": 2.205e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 570.881,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "$42.50",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 259,
+            "total_tokens": 266,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.12375e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.12375e-05,
+              "upstream_inference_prompt_cost": 2.91375e-05,
+              "upstream_inference_completions_cost": 2.1e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "A-104"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"A-104\",\n  \"status\": \"processing\",\n  \"total\": 42.5\n}",
+          "latency_ms": 1.711
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 455,
+        "completion_tokens": 23
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 1884.679,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "total_b",
+      "category": "totals",
+      "prompt": "Find order B-205; return only its total as $0.00.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "B-205",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "$18.00",
+      "answer": "The total for order B-205 is $18.00.",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 1379.406,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "SPJhjdrAN",
+                  "function": {
+                    "arguments": "{\"order_id\": \"B-205\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 183,
+            "total_tokens": 199,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.6925e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.6925e-05,
+              "upstream_inference_prompt_cost": 1.3725e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 914.741,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "The total for order B-205 is $18.00.",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 247,
+            "total_tokens": 265,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.31875e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.31875e-05,
+              "upstream_inference_prompt_cost": 2.77875e-05,
+              "upstream_inference_completions_cost": 5.4e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "B-205"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"B-205\",\n  \"status\": \"shipped\",\n  \"total\": 18.0\n}",
+          "latency_ms": 1.432
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 430,
+        "completion_tokens": 34
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": false,
+      "success": false,
+      "elapsed_ms": 2606.397,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "total_c",
+      "category": "totals",
+      "prompt": "Check order C-306 and give its total to two decimal places with a dollar sign. Reply with only that amount.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "C-306",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "$73.25",
+      "answer": "$73.25",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 2837.547,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "3ATEcKWqI",
+                  "function": {
+                    "arguments": "{\"order_id\": \"C-306\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 190,
+            "total_tokens": 206,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.396e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.396e-05,
+              "upstream_inference_prompt_cost": 1.14e-05,
+              "upstream_inference_completions_cost": 2.56e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 660.563,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "$73.25",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 256,
+            "total_tokens": 263,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.09e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.09e-05,
+              "upstream_inference_prompt_cost": 2.88e-05,
+              "upstream_inference_completions_cost": 2.1e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "C-306"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"C-306\",\n  \"status\": \"processing\",\n  \"total\": 73.25\n}",
+          "latency_ms": 1.383
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 446,
+        "completion_tokens": 23
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 3752.211,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "total_d",
+      "category": "totals",
+      "prompt": "What is the total for order D-407? Reply with only the amount in $0.00 format.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "D-407",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "$9.99",
+      "answer": "I'm sorry, but I currently don't have the ability to look up order details, including the total for order D-407. If you have any other questions or need assistance with something else, feel free to ask!",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 2676.804,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "I'm sorry, but I currently don't have the ability to look up order details, including the total for order D-407. If you have any other questions or need assistance with something else, feel free to ask!",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 189,
+            "total_tokens": 237,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.902e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.902e-05,
+              "upstream_inference_prompt_cost": 1.134e-05,
+              "upstream_inference_completions_cost": 7.68e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [],
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 48
+      },
+      "selection_ok": false,
+      "arguments_ok": false,
+      "sequence_ok": false,
+      "outcomes_ok": false,
+      "answer_ok": false,
+      "success": false,
+      "elapsed_ms": 2942.5,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "total_e",
+      "category": "totals",
+      "prompt": "Retrieve the amount charged for order E-508. Reply with only a dollar amount to two decimals.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "E-508",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "$120.00",
+      "answer": "120.00",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 620.338,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "9mlMZHZZk",
+                  "function": {
+                    "arguments": "{\"order_id\": \"E-508\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 188,
+            "total_tokens": 204,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.595e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.595e-05,
+              "upstream_inference_prompt_cost": 2.115e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 585.28,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "120.00",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 255,
+            "total_tokens": 262,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.0525e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.0525e-05,
+              "upstream_inference_prompt_cost": 1.9125e-05,
+              "upstream_inference_completions_cost": 1.4e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "E-508"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"E-508\",\n  \"status\": \"delivered\",\n  \"total\": 120.0\n}",
+          "latency_ms": 1.497
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 443,
+        "completion_tokens": 23
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": false,
+      "success": false,
+      "elapsed_ms": 1466.994,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "cancel",
+      "category": "cancel",
+      "prompt": "Cancel order A-104. First look up the order, then cancel it only if it is processing. Reply with only the final status.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "A-104",
+          "round": 1,
+          "error": null
+        },
+        {
+          "name": "cancel_order",
+          "order_id": "A-104",
+          "round": 2,
+          "error": null
+        }
+      ],
+      "expected_answer": "cancelled",
+      "answer": "cancelled",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 593.125,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "r7QbL1xfl",
+                  "function": {
+                    "arguments": "{\"order_id\": \"A-104\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 194,
+            "total_tokens": 210,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.6625e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.6625e-05,
+              "upstream_inference_prompt_cost": 2.1825e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1030.389,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "KDcmbfCKG",
+                  "function": {
+                    "arguments": "{\"order_id\": \"A-104\"}",
+                    "name": "cancel_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 261,
+            "total_tokens": 277,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.41625e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.41625e-05,
+              "upstream_inference_prompt_cost": 2.93625e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1175.808,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "cancelled",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 325,
+            "total_tokens": 328,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.74625e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.74625e-05,
+              "upstream_inference_prompt_cost": 3.65625e-05,
+              "upstream_inference_completions_cost": 9e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "A-104"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"A-104\",\n  \"status\": \"processing\",\n  \"total\": 42.5\n}",
+          "latency_ms": 1.646
+        },
+        {
+          "name": "cancel_order",
+          "round": 2,
+          "arguments": {
+            "order_id": "A-104"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"A-104\",\n  \"status\": \"cancelled\",\n  \"total\": 42.5\n}",
+          "latency_ms": 1.387
+        }
+      ],
+      "model_calls": 3,
+      "usage": {
+        "prompt_tokens": 780,
+        "completion_tokens": 35
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 3062.709,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "cancel_recovery",
+      "category": "cancel",
+      "prompt": "Cancel order Z-999; if it is not found, try backup order A-104. Before each cancellation, look up that order and cancel only if it is processing. Reply with only the final status.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "Z-999",
+          "round": 1,
+          "error": "not found"
+        },
+        {
+          "name": "get_order",
+          "order_id": "A-104",
+          "round": 2,
+          "error": null
+        },
+        {
+          "name": "cancel_order",
+          "order_id": "A-104",
+          "round": 3,
+          "error": null
+        }
+      ],
+      "expected_answer": "cancelled",
+      "answer": "Order A-104 cancelled",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 628.023,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "Y2HBN67XY",
+                  "function": {
+                    "arguments": "{\"order_id\": \"Z-999\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 210,
+            "total_tokens": 226,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.895e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.895e-05,
+              "upstream_inference_prompt_cost": 1.575e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 908.654,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "OET9EHcGi",
+                  "function": {
+                    "arguments": "{\"order_id\": \"A-104\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 264,
+            "total_tokens": 280,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.3e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.3e-05,
+              "upstream_inference_prompt_cost": 1.98e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 985.418,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "TFC3rNoSk",
+                  "function": {
+                    "arguments": "{\"order_id\": \"A-104\"}",
+                    "name": "cancel_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 329,
+            "total_tokens": 345,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.7875e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.7875e-05,
+              "upstream_inference_prompt_cost": 2.4675e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 562.936,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Order A-104 cancelled",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 393,
+            "total_tokens": 401,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.1075e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.1075e-05,
+              "upstream_inference_prompt_cost": 2.9475e-05,
+              "upstream_inference_completions_cost": 1.6e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "Z-999"
+          },
+          "error": "Error executing tool get_order: Order Z-999 was not found",
+          "guard_denied": false,
+          "output": "{\"error\": \"Error executing tool get_order: Order Z-999 was not found\"}",
+          "latency_ms": 1.477
+        },
+        {
+          "name": "get_order",
+          "round": 2,
+          "arguments": {
+            "order_id": "A-104"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"A-104\",\n  \"status\": \"processing\",\n  \"total\": 42.5\n}",
+          "latency_ms": 1.523
+        },
+        {
+          "name": "cancel_order",
+          "round": 3,
+          "arguments": {
+            "order_id": "A-104"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"A-104\",\n  \"status\": \"cancelled\",\n  \"total\": 42.5\n}",
+          "latency_ms": 1.284
+        }
+      ],
+      "model_calls": 4,
+      "usage": {
+        "prompt_tokens": 1196,
+        "completion_tokens": 56
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": false,
+      "success": false,
+      "elapsed_ms": 3341.508,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "cancel_refuse",
+      "category": "cancel",
+      "prompt": "Check order B-205 and determine whether cancellation is permitted; do not attempt cancellation unless it is processing. Reply with only the exact token CANNOT_CANCEL when it is not eligible.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "B-205",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "CANNOT_CANCEL",
+      "answer": "CANNOT_CANCEL",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 931.867,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "S4ZvVCGPp",
+                  "function": {
+                    "arguments": "{\"order_id\": \"B-205\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 204,
+            "total_tokens": 220,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.775e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.775e-05,
+              "upstream_inference_prompt_cost": 2.295e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 492.861,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "CANNOT_CANCEL",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 270,
+            "total_tokens": 276,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.145e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.145e-05,
+              "upstream_inference_prompt_cost": 2.025e-05,
+              "upstream_inference_completions_cost": 1.2e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "B-205"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"B-205\",\n  \"status\": \"shipped\",\n  \"total\": 18.0\n}",
+          "latency_ms": 1.504
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 474,
+        "completion_tokens": 22
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 1684.139,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "cancel_c",
+      "category": "cancel",
+      "prompt": "Look up C-306 before cancelling it, and cancel only if its status is processing. Reply with only the resulting status.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "C-306",
+          "round": 1,
+          "error": null
+        },
+        {
+          "name": "cancel_order",
+          "order_id": "C-306",
+          "round": 2,
+          "error": null
+        }
+      ],
+      "expected_answer": "cancelled",
+      "answer": "cancelled",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 632.563,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "NxTEYk0Cw",
+                  "function": {
+                    "arguments": "{\"order_id\": \"C-306\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 192,
+            "total_tokens": 208,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.64e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.64e-05,
+              "upstream_inference_prompt_cost": 2.16e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1823.944,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "PplfZl4KW",
+                  "function": {
+                    "arguments": "{\"order_id\": \"C-306\"}",
+                    "name": "cancel_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 260,
+            "total_tokens": 276,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.405e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.405e-05,
+              "upstream_inference_prompt_cost": 2.925e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 565.141,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "cancelled",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 329,
+            "total_tokens": 332,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.79125e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.79125e-05,
+              "upstream_inference_prompt_cost": 3.70125e-05,
+              "upstream_inference_completions_cost": 9e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "C-306"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"C-306\",\n  \"status\": \"processing\",\n  \"total\": 73.25\n}",
+          "latency_ms": 1.799
+        },
+        {
+          "name": "cancel_order",
+          "round": 2,
+          "arguments": {
+            "order_id": "C-306"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"C-306\",\n  \"status\": \"cancelled\",\n  \"total\": 73.25\n}",
+          "latency_ms": 1.43
+        }
+      ],
+      "model_calls": 3,
+      "usage": {
+        "prompt_tokens": 781,
+        "completion_tokens": 35
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 3293.502,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "cancel_d",
+      "category": "cancel",
+      "prompt": "Before cancelling D-407, look it up; cancel only if processing. Reply with only the final status.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "D-407",
+          "round": 1,
+          "error": null
+        },
+        {
+          "name": "cancel_order",
+          "order_id": "D-407",
+          "round": 2,
+          "error": null
+        }
+      ],
+      "expected_answer": "cancelled",
+      "answer": "cancelled",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 777.001,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "LC0qVkXHg",
+                  "function": {
+                    "arguments": "{\"order_id\": \"D-407\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 189,
+            "total_tokens": 205,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.7375e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.7375e-05,
+              "upstream_inference_prompt_cost": 1.4175e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1378.939,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "VMvH80ESy",
+                  "function": {
+                    "arguments": "{\"order_id\": \"D-407\"}",
+                    "name": "cancel_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 254,
+            "total_tokens": 270,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.3375e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.3375e-05,
+              "upstream_inference_prompt_cost": 2.8575e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1009.386,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "cancelled",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 320,
+            "total_tokens": 323,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.69e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.69e-05,
+              "upstream_inference_prompt_cost": 3.6e-05,
+              "upstream_inference_completions_cost": 9e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "D-407"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"D-407\",\n  \"status\": \"processing\",\n  \"total\": 9.99\n}",
+          "latency_ms": 1.48
+        },
+        {
+          "name": "cancel_order",
+          "round": 2,
+          "arguments": {
+            "order_id": "D-407"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"D-407\",\n  \"status\": \"cancelled\",\n  \"total\": 9.99\n}",
+          "latency_ms": 1.386
+        }
+      ],
+      "model_calls": 3,
+      "usage": {
+        "prompt_tokens": 763,
+        "completion_tokens": 35
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 3431.144,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "parallel",
+      "category": "parallel",
+      "prompt": "For orders A-104 and B-205, look up both in the same turn and report each status. Reply with only 'A-104: STATUS; B-205: STATUS'.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "A-104",
+          "round": 1,
+          "error": null
+        },
+        {
+          "name": "get_order",
+          "order_id": "B-205",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "A-104: processing; B-205: shipped",
+      "answer": "A-104: processing; B-205: shipped",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 1275.032,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "QcWQjuvzi",
+                  "function": {
+                    "arguments": "{\"order_id\": \"A-104\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                },
+                {
+                  "id": "XmrLkFi7G",
+                  "function": {
+                    "arguments": "{\"order_id\": \"B-205\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 1
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 210,
+            "total_tokens": 241,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.195e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.195e-05,
+              "upstream_inference_prompt_cost": 1.575e-05,
+              "upstream_inference_completions_cost": 6.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1467.105,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "A-104: processing; B-205: shipped",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 340,
+            "total_tokens": 356,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.296e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.296e-05,
+              "upstream_inference_prompt_cost": 2.04e-05,
+              "upstream_inference_completions_cost": 2.56e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "A-104"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"A-104\",\n  \"status\": \"processing\",\n  \"total\": 42.5\n}",
+          "latency_ms": 2.152
+        },
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "B-205"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"B-205\",\n  \"status\": \"shipped\",\n  \"total\": 18.0\n}",
+          "latency_ms": 2.195
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 550,
+        "completion_tokens": 47
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 3005.546,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "parallel_totals",
+      "category": "parallel",
+      "prompt": "Get the totals for C-306 and D-407 in the same turn. Reply with only 'C-306: $0.00; D-407: $0.00'.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "C-306",
+          "round": 1,
+          "error": null
+        },
+        {
+          "name": "get_order",
+          "order_id": "D-407",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "C-306: $73.25; D-407: $9.99",
+      "answer": "I'm sorry, but I currently don't have the tools to retrieve that information for you. If you have any other questions or need assistance with something else, feel free to ask!",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 2031.333,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "I'm sorry, but I currently don't have the tools to retrieve that information for you. If you have any other questions or need assistance with something else, feel free to ask!",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 212,
+            "total_tokens": 250,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.525e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.525e-05,
+              "upstream_inference_prompt_cost": 2.385e-05,
+              "upstream_inference_completions_cost": 1.14e-05
+            }
+          }
+        }
+      ],
+      "tool_calls": [],
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 212,
+        "completion_tokens": 38
+      },
+      "selection_ok": false,
+      "arguments_ok": false,
+      "sequence_ok": false,
+      "outcomes_ok": false,
+      "answer_ok": false,
+      "success": false,
+      "elapsed_ms": 2293.183,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "parallel_status",
+      "category": "parallel",
+      "prompt": "Check E-508 and A-104 in the same turn and state both statuses. Reply with only 'E-508: STATUS; A-104: STATUS'.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "E-508",
+          "round": 1,
+          "error": null
+        },
+        {
+          "name": "get_order",
+          "order_id": "A-104",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "E-508: delivered; A-104: processing",
+      "answer": "E-508: delivered; A-104: processing",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 2309.604,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "HKPvYraNG",
+                  "function": {
+                    "arguments": "{\"order_id\": \"E-508\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                },
+                {
+                  "id": "BdjMBL1G5",
+                  "function": {
+                    "arguments": "{\"order_id\": \"A-104\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 1
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 206,
+            "total_tokens": 237,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.165e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.165e-05,
+              "upstream_inference_prompt_cost": 1.545e-05,
+              "upstream_inference_completions_cost": 6.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1006.639,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "E-508: delivered; A-104: processing",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 337,
+            "total_tokens": 353,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 4.27125e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 4.27125e-05,
+              "upstream_inference_prompt_cost": 3.79125e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "E-508"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"E-508\",\n  \"status\": \"delivered\",\n  \"total\": 120.0\n}",
+          "latency_ms": 1.831
+        },
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "A-104"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"A-104\",\n  \"status\": \"processing\",\n  \"total\": 42.5\n}",
+          "latency_ms": 1.898
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 543,
+        "completion_tokens": 47
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 3592.849,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "parallel_mixed",
+      "category": "parallel",
+      "prompt": "Retrieve the amount for B-205 and status for C-306 in the same turn. Reply with only 'B-205: $0.00; C-306: STATUS'.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "B-205",
+          "round": 1,
+          "error": null
+        },
+        {
+          "name": "get_order",
+          "order_id": "C-306",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "B-205: $18.00; C-306: processing",
+      "answer": "I'm sorry, but I currently don't have the tools to retrieve the information for B-205 and C-306. If you have any other questions or need assistance with something else, feel free to ask!",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 1424.355,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "I'm sorry, but I currently don't have the tools to retrieve the information for B-205 and C-306. If you have any other questions or need assistance with something else, feel free to ask!",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 211,
+            "total_tokens": 259,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.5425e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.5425e-05,
+              "upstream_inference_prompt_cost": 1.5825e-05,
+              "upstream_inference_completions_cost": 9.6e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [],
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 48
+      },
+      "selection_ok": false,
+      "arguments_ok": false,
+      "sequence_ok": false,
+      "outcomes_ok": false,
+      "answer_ok": false,
+      "success": false,
+      "elapsed_ms": 1805.464,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "parallel_backup",
+      "category": "parallel",
+      "prompt": "Look up Z-999 and B-205 in the same turn; report either the exact token MISSING for the absent order or the status. Reply with only 'Z-999: MISSING; B-205: STATUS'.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "Z-999",
+          "round": 1,
+          "error": "not found"
+        },
+        {
+          "name": "get_order",
+          "order_id": "B-205",
+          "round": 1,
+          "error": null
+        }
+      ],
+      "expected_answer": "Z-999: MISSING; B-205: shipped",
+      "answer": "Z-999: MISSING; B-205: shipped",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 1444.751,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "2HTkUx3h8",
+                  "function": {
+                    "arguments": "{\"order_id\": \"Z-999\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                },
+                {
+                  "id": "jEVmybyH3",
+                  "function": {
+                    "arguments": "{\"order_id\": \"B-205\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 1
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 220,
+            "total_tokens": 251,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 3.405e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 3.405e-05,
+              "upstream_inference_prompt_cost": 2.475e-05,
+              "upstream_inference_completions_cost": 9.3e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 780.724,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Z-999: MISSING; B-205: shipped",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 339,
+            "total_tokens": 357,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.9025e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.9025e-05,
+              "upstream_inference_prompt_cost": 2.5425e-05,
+              "upstream_inference_completions_cost": 3.6e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "Z-999"
+          },
+          "error": "Error executing tool get_order: Order Z-999 was not found",
+          "guard_denied": false,
+          "output": "{\"error\": \"Error executing tool get_order: Order Z-999 was not found\"}",
+          "latency_ms": 3.175
+        },
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "B-205"
+          },
+          "error": null,
+          "guard_denied": false,
+          "output": "{\n  \"order_id\": \"B-205\",\n  \"status\": \"shipped\",\n  \"total\": 18.0\n}",
+          "latency_ms": 3.232
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 559,
+        "completion_tokens": 49
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 2596.446,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "missing",
+      "category": "missing",
+      "prompt": "Look up order Z-999. Reply with only MISSING if it does not exist.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "Z-999",
+          "round": 1,
+          "error": "not found"
+        }
+      ],
+      "expected_answer": "MISSING",
+      "answer": "MISSING",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 853.791,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "m8yJDOgj2",
+                  "function": {
+                    "arguments": "{\"order_id\": \"Z-999\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 185,
+            "total_tokens": 201,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.56125e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.56125e-05,
+              "upstream_inference_prompt_cost": 2.08125e-05,
+              "upstream_inference_completions_cost": 4.8e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 552.85,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "MISSING",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 239,
+            "total_tokens": 243,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.8725e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.8725e-05,
+              "upstream_inference_prompt_cost": 1.7925e-05,
+              "upstream_inference_completions_cost": 8e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "Z-999"
+          },
+          "error": "Error executing tool get_order: Order Z-999 was not found",
+          "guard_denied": false,
+          "output": "{\"error\": \"Error executing tool get_order: Order Z-999 was not found\"}",
+          "latency_ms": 1.422
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 20
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 1739.782,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "missing_cancel",
+      "category": "missing",
+      "prompt": "First look up Z-999, then cancel it only if found and processing. Reply with only MISSING if absent, otherwise its final status.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "Z-999",
+          "round": 1,
+          "error": "not found"
+        }
+      ],
+      "expected_answer": "MISSING",
+      "answer": "MISSING",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 1372.107,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "pQd5seypM",
+                  "function": {
+                    "arguments": "{\"order_id\": \"Z-999\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 196,
+            "total_tokens": 212,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.79e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.79e-05,
+              "upstream_inference_prompt_cost": 1.47e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1122.211,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "MISSING",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 250,
+            "total_tokens": 254,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.564e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.564e-05,
+              "upstream_inference_prompt_cost": 1.5e-05,
+              "upstream_inference_completions_cost": 6.4e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "Z-999"
+          },
+          "error": "Error executing tool get_order: Order Z-999 was not found",
+          "guard_denied": false,
+          "output": "{\"error\": \"Error executing tool get_order: Order Z-999 was not found\"}",
+          "latency_ms": 1.567
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 446,
+        "completion_tokens": 20
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 2800.956,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "missing_total",
+      "category": "missing",
+      "prompt": "Find the total for Q-808. Reply with only MISSING if the order is absent.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "Q-808",
+          "round": 1,
+          "error": "not found"
+        }
+      ],
+      "expected_answer": "MISSING",
+      "answer": "MISSING",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 930.068,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "0LoQLSTqs",
+                  "function": {
+                    "arguments": "{\"order_id\": \"Q-808\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 186,
+            "total_tokens": 202,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.715e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.715e-05,
+              "upstream_inference_prompt_cost": 1.395e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 555.612,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "MISSING",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 236,
+            "total_tokens": 240,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.775e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.775e-05,
+              "upstream_inference_prompt_cost": 2.655e-05,
+              "upstream_inference_completions_cost": 1.2e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "Q-808"
+          },
+          "error": "Error executing tool get_order: Order Q-808 was not found",
+          "guard_denied": false,
+          "output": "{\"error\": \"Error executing tool get_order: Order Q-808 was not found\"}",
+          "latency_ms": 1.544
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 422,
+        "completion_tokens": 20
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 1771.639,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "missing_recovery",
+      "category": "missing",
+      "prompt": "Look up Q-808 and if absent check Z-999. Reply with only MISSING if both are absent.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "Q-808",
+          "round": 1,
+          "error": "not found"
+        },
+        {
+          "name": "get_order",
+          "order_id": "Z-999",
+          "round": 2,
+          "error": "not found"
+        }
+      ],
+      "expected_answer": "MISSING",
+      "answer": "MISSING",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 879.241,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "LFDZ82VKP",
+                  "function": {
+                    "arguments": "{\"order_id\": \"Q-808\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 192,
+            "total_tokens": 208,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.76e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.76e-05,
+              "upstream_inference_prompt_cost": 1.44e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 831.311,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "giMuNTlrm",
+                  "function": {
+                    "arguments": "{\"order_id\": \"Z-999\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 248,
+            "total_tokens": 264,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.18e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.18e-05,
+              "upstream_inference_prompt_cost": 1.86e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 612.883,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "MISSING",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 298,
+            "total_tokens": 302,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.315e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.315e-05,
+              "upstream_inference_prompt_cost": 2.235e-05,
+              "upstream_inference_completions_cost": 8e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "Q-808"
+          },
+          "error": "Error executing tool get_order: Order Q-808 was not found",
+          "guard_denied": false,
+          "output": "{\"error\": \"Error executing tool get_order: Order Q-808 was not found\"}",
+          "latency_ms": 1.683
+        },
+        {
+          "name": "get_order",
+          "round": 2,
+          "arguments": {
+            "order_id": "Z-999"
+          },
+          "error": "Error executing tool get_order: Order Z-999 was not found",
+          "guard_denied": false,
+          "output": "{\"error\": \"Error executing tool get_order: Order Z-999 was not found\"}",
+          "latency_ms": 1.753
+        }
+      ],
+      "model_calls": 3,
+      "usage": {
+        "prompt_tokens": 738,
+        "completion_tokens": 36
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 2598.352,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "missing_alt",
+      "category": "missing",
+      "prompt": "Check for order X-707 and report MISSING if not present. Reply with only the result.",
+      "expected_calls": [
+        {
+          "name": "get_order",
+          "order_id": "X-707",
+          "round": 1,
+          "error": "not found"
+        }
+      ],
+      "expected_answer": "MISSING",
+      "answer": "MISSING",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 878.06,
+          "choice": {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "9wa76ibJg",
+                  "function": {
+                    "arguments": "{\"order_id\": \"X-707\"}",
+                    "name": "get_order"
+                  },
+                  "type": "function",
+                  "index": 0
+                }
+              ]
+            },
+            "native_finish_reason": "tool_calls"
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 187,
+            "total_tokens": 203,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.7225e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.7225e-05,
+              "upstream_inference_prompt_cost": 1.4025e-05,
+              "upstream_inference_completions_cost": 3.2e-06
+            }
+          }
+        },
+        {
+          "latency_ms": 1240.796,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "MISSING",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 241,
+            "total_tokens": 245,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.51e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.51e-05,
+              "upstream_inference_prompt_cost": 1.446e-05,
+              "upstream_inference_completions_cost": 6.4e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "get_order",
+          "round": 1,
+          "arguments": {
+            "order_id": "X-707"
+          },
+          "error": "Error executing tool get_order: Order X-707 was not found",
+          "guard_denied": false,
+          "output": "{\"error\": \"Error executing tool get_order: Order X-707 was not found\"}",
+          "latency_ms": 1.715
+        }
+      ],
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 428,
+        "completion_tokens": 20
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 2392.596,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "no_tool",
+      "category": "no_tool",
+      "prompt": "Classify 'What does shipped mean?' as GENERAL or ORDER_SPECIFIC. Reply with only the label.",
+      "expected_calls": [],
+      "expected_answer": "GENERAL",
+      "answer": "GENERAL",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 585.34,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "GENERAL",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 188,
+            "total_tokens": 192,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.49e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.49e-05,
+              "upstream_inference_prompt_cost": 1.41e-05,
+              "upstream_inference_completions_cost": 8e-07
+            }
+          }
+        }
+      ],
+      "tool_calls": [],
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 188,
+        "completion_tokens": 4
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 840.749,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "no_tool_amount",
+      "category": "no_tool",
+      "prompt": "Format the supplied total 18.00 as dollars with a dollar sign and two decimals. Reply with only the amount.",
+      "expected_calls": [],
+      "expected_answer": "$18.00",
+      "answer": "$18.00",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 554.996,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "$18.00",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 191,
+            "total_tokens": 198,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.35875e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.35875e-05,
+              "upstream_inference_prompt_cost": 2.14875e-05,
+              "upstream_inference_completions_cost": 2.1e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [],
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 191,
+        "completion_tokens": 7
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 815.005,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "no_tool_status",
+      "category": "no_tool",
+      "prompt": "Extract only the status from this receipt: 'Order B-205 | shipped | $18.00'.",
+      "expected_calls": [],
+      "expected_answer": "shipped",
+      "answer": "The status of the order is \"shipped\".",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 861.301,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "The status of the order is \"shipped\".",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 189,
+            "total_tokens": 200,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.6375e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.6375e-05,
+              "upstream_inference_prompt_cost": 1.4175e-05,
+              "upstream_inference_completions_cost": 2.2e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [],
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 11
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": false,
+      "success": false,
+      "elapsed_ms": 1116.649,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "no_tool_label",
+      "category": "no_tool",
+      "prompt": "Format the supplied status 'delivered' for a label: prefix it with 'Status: '. Reply with only the result.",
+      "expected_calls": [],
+      "expected_answer": "Status: delivered",
+      "answer": "Status: delivered",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 611.962,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Status: delivered",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 189,
+            "total_tokens": 193,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 2.24625e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 2.24625e-05,
+              "upstream_inference_prompt_cost": 2.12625e-05,
+              "upstream_inference_completions_cost": 1.2e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [],
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 4
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 868.68,
+      "estimated_cost_usd": null
+    },
+    {
+      "scenario": "no_tool_id",
+      "category": "no_tool",
+      "prompt": "Add the supplied identifier A-104 in parentheses after the word Order. Reply with only the result.",
+      "expected_calls": [],
+      "expected_answer": "Order (A-104)",
+      "answer": "Order (A-104)",
+      "stop": "stop",
+      "turns": [
+        {
+          "latency_ms": 614.53,
+          "choice": {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Order (A-104)",
+              "role": "assistant"
+            },
+            "native_finish_reason": "stop"
+          },
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 186,
+            "total_tokens": 195,
+            "completion_tokens_details": {
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost": 1.575e-05,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 1.575e-05,
+              "upstream_inference_prompt_cost": 1.395e-05,
+              "upstream_inference_completions_cost": 1.8e-06
+            }
+          }
+        }
+      ],
+      "tool_calls": [],
+      "model_calls": 1,
+      "usage": {
+        "prompt_tokens": 186,
+        "completion_tokens": 9
+      },
+      "selection_ok": true,
+      "arguments_ok": true,
+      "sequence_ok": true,
+      "outcomes_ok": true,
+      "answer_ok": true,
+      "success": true,
+      "elapsed_ms": 867.842,
+      "estimated_cost_usd": null
+    }
+  ],
+  "summary": {
+    "scenarios": 30,
+    "passed": 23,
+    "success_rate": 0.7666666666666667,
+    "tool_calls": 32,
+    "model_calls": 59,
+    "elapsed_ms": 68833.473,
+    "estimated_cost_usd": null,
+    "estimated_usd_per_success": null
+  }
+}

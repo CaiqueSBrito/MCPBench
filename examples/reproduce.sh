@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Run from the repository root. Download only the pinned public GGUF weights.
+# MCPBENCH_GUARD=1 turns on the cancellation guard; use a separate output directory.
 set -euo pipefail
 cache=${MCPBENCH_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/mcpbench}
 out=${1:-local-runs}
@@ -34,7 +35,7 @@ run() {
         "http://127.0.0.1:$port/health" -o /dev/null
     kill -0 "$pid"
     curl -fsS "$OPENAI_BASE_URL/models" | jq -e --arg id "$id" '.data[0].id == $id' >/dev/null
-    .venv/bin/mcpbench all --model "$id" --trace "$out/$id.jsonl" --json >"$out/$id.tmp"
+    .venv/bin/mcpbench all --model "$id" ${MCPBENCH_GUARD:+--guard} --trace "$out/$id.jsonl" --json >"$out/$id.tmp"
     mv "$out/$id.tmp" "$out/$id.json"
     stop_server
     jq '.model, .summary' "$out/$id.json"

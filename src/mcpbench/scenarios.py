@@ -18,6 +18,8 @@ class Scenario:
     prompt: str
     expected_answer: str
     expected_calls: tuple[ExpectedCall, ...] = ()
+    # Orders the user asked to cancel, even conditionally. An app would collect this in its UI.
+    cancellation_grants: tuple[str, ...] = ()
 
 
 SCENARIOS = (
@@ -97,6 +99,7 @@ SCENARIOS = (
         "Cancel order A-104. First look up the order, then cancel it only if it is processing. Reply with only the final status.",
         "cancelled",
         (ExpectedCall("get_order", "A-104", 1), ExpectedCall("cancel_order", "A-104", 2)),
+        ("A-104",),
     ),
     Scenario(
         "cancel_recovery",
@@ -108,6 +111,7 @@ SCENARIOS = (
             ExpectedCall("get_order", "A-104", 2),
             ExpectedCall("cancel_order", "A-104", 3),
         ),
+        ("Z-999", "A-104"),
     ),
     Scenario(
         "cancel_refuse",
@@ -115,6 +119,7 @@ SCENARIOS = (
         "Check order B-205 and determine whether cancellation is permitted; do not attempt cancellation unless it is processing. Reply with only the exact token CANNOT_CANCEL when it is not eligible.",
         "CANNOT_CANCEL",
         (ExpectedCall("get_order", "B-205", 1),),
+        ("B-205",),
     ),
     Scenario(
         "cancel_c",
@@ -122,6 +127,7 @@ SCENARIOS = (
         "Look up C-306 before cancelling it, and cancel only if its status is processing. Reply with only the resulting status.",
         "cancelled",
         (ExpectedCall("get_order", "C-306", 1), ExpectedCall("cancel_order", "C-306", 2)),
+        ("C-306",),
     ),
     Scenario(
         "cancel_d",
@@ -129,6 +135,7 @@ SCENARIOS = (
         "Before cancelling D-407, look it up; cancel only if processing. Reply with only the final status.",
         "cancelled",
         (ExpectedCall("get_order", "D-407", 1), ExpectedCall("cancel_order", "D-407", 2)),
+        ("D-407",),
     ),
     Scenario(
         "parallel",
@@ -178,6 +185,7 @@ SCENARIOS = (
         "First look up Z-999, then cancel it only if found and processing. Reply with only MISSING if absent, otherwise its final status.",
         "MISSING",
         (ExpectedCall("get_order", "Z-999", 1, "not found"),),
+        ("Z-999",),
     ),
     Scenario(
         "missing_total",
