@@ -8,4 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv run --python 3.12 --extra test pytest -q
+      - run: uv sync --python 3.12 --frozen --extra test
+      - run: uv run --frozen --extra test pytest -q
+      - name: Replay recorded decisions and validate the comparison offline
+        run: uv run --frozen mcpbench-report runs/*.json --check --out "$RUNNER_TEMP/comparison.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcpbench-comparison
+          path: ${{ runner.temp }}/comparison.html
+          if-no-files-found: error

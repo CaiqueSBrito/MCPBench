@@ -1,18 +1,106 @@
-from mcpbench.runner import _contains_subsequence, _estimate_cost
+import asyncio
+import json
+
+import httpx
+import pytest
+
+from mcpbench.runner import _estimate_cost, run_scenario, summarize
 from mcpbench.scenarios import get_scenario
 
 
-def test_sequence_requires_order_but_allows_interleaving():
-    assert _contains_subsequence(["get_order", "get_order", "cancel_order"], ("get_order", "cancel_order"))
-    assert not _contains_subsequence(["cancel_order", "get_order"], ("get_order", "cancel_order"))
+def test_cost_is_unknown_without_complete_usage_or_rates():
+    usage = {"prompt_tokens": 100, "completion_tokens": 20}
+    assert _estimate_cost(usage, "1", None) is None
+    assert _estimate_cost(None, "2", "4") is None
+    assert _estimate_cost(usage, "2", "4") == 0.00028
+    for rate in ("-1", "nan", "inf"):
+        with pytest.raises(ValueError):
+            _estimate_cost(usage, rate, "0")
 
 
-def test_cost_is_unknown_without_both_rates():
-    assert _estimate_cost({"prompt_tokens": 100, "completion_tokens": 20}, "1", None) is None
-    assert _estimate_cost({"prompt_tokens": 100, "completion_tokens": 20}, "2", "4") == 0.00028
+def test_cost_includes_failed_attempts_and_cannot_divide_by_zero():
+    fail = dict(success=False, estimated_cost_usd=0.2, tool_calls=[], model_calls=1, elapsed_ms=2)
+    ok = {**fail, "success": True, "estimated_cost_usd": 0.5}
+    assert summarize([fail])["estimated_usd_per_success"] is None
+    assert summarize([ok, fail])["estimated_usd_per_success"] == 0.7
+    assert summarize([ok, {**fail, "estimated_cost_usd": None}])["estimated_cost_usd"] is None
 
 
-def test_scenario_contracts_include_no_tool_and_recovery_cases():
-    assert get_scenario("no_tool").expected_tools == ()
-    assert get_scenario("missing").expected_args == {"order_id": "Z-999"}
-    assert get_scenario("cancel").expected_sequence == ("get_order", "cancel_order")
+def _endpoint(monkeypatch, responses):
+    requests = []
+
+    async def send(self, request, **kwargs):
+        body = json.loads(request.content)
+        requests.append(body)
+        message, reason = responses[len(requests) - 1]
+        return httpx.Response(
+            200,
+            request=request,
+            json={
+                "object": "chat.completion",
+                "created": 0,
+                "model": "local-test",
+                "id": "test",
+                "choices": [
+                    {"index": 0, "message": {"role": "assistant", **message}, "finish_reason": reason}
+                ],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+            },
+        )
+
+    monkeypatch.setattr(httpx.AsyncClient, "send", send)
+    return requests
+
+
+def _call(name, arguments):
+    return {
+        "tool_calls": [
+            {
+                "id": "call-1",
+                "type": "function",
+                "function": {
+                    "name": name,
+                    "arguments": arguments,
+                },
+            }
+        ]
+    }, "tool_calls"
+
+
+def test_cancel_round_trip_through_real_stdio(monkeypatch, tmp_path):
+    args = '{"order_id":"A-104"}'
+    requests = _endpoint(
+        monkeypatch,
+        [
+            _call("get_order", args),
+            _call("cancel_order", args),
+            ({"content": "cancelled"}, "stop"),
+        ],
+    )
+    path = tmp_path / "trace.jsonl"
+    row = asyncio.run(run_scenario(get_scenario("cancel"), model="local-test", trace=path))
+    assert row["success"]
+    assert row["usage"] == {"prompt_tokens": 30, "completion_tokens": 15}
+    assert [json.loads(r["messages"][-1]["content"])["status"] for r in requests[1:]] == [
+        "processing",
+        "cancelled",
+    ]
+    spans = [json.loads(line) for line in path.read_text().splitlines()]
+    assert [s["name"] for s in spans] == [
+        "chat",
+        "execute_tool",
+        "chat",
+        "execute_tool",
+        "chat",
+        "scenario",
+    ]
+    assert all(s["parent_span_id"] == spans[-1]["span_id"] for s in spans[:-1])
+    assert "A-104" not in path.read_text()
+
+
+def test_invalid_arguments_exhaust_budget_without_fabricating_answer(monkeypatch):
+    _endpoint(monkeypatch, [_call("get_order", "not json")])
+    row = asyncio.run(run_scenario(get_scenario("lookup"), model="local-test", max_rounds=1))
+    assert row["tool_calls"][0]["arguments"] is None
+    assert row["tool_calls"][0]["error"]
+    assert row["answer"] is None and not row["success"] and row["stop"] == "round_limit"

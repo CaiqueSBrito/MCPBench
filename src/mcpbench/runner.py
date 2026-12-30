@@ -1,104 +1,269 @@
-"""MCP tool bridge and OpenAI-compatible tool-calling evaluator."""
+"""One isolated MCP session per case. Preserve attempts in emission order."""
+
 import asyncio
 import json
+import math
 import os
-import time
-from contextlib import AsyncExitStack
+import sys
+from dataclasses import asdict
+from datetime import datetime, timezone
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from openai import AsyncOpenAI
+from opentelemetry.trace import Tracer
 
+from . import __version__
 from .scenarios import SCENARIOS, Scenario
+from .scoring import score
+from .telemetry import tracing
+
+MAX_TOKENS = 160
+SPAN_OPTIONS = {"record_exception": False, "set_status_on_exception": False}
 
 
-class MCPTools:
-    def __init__(self, session: ClientSession):
-        self.session = session
-        self.calls: list[dict[str, Any]] = []
-
-    async def list(self) -> list[dict[str, Any]]:
-        result = await self.session.list_tools()
-        return [{"type": "function", "function": {"name": t.name, "description": t.description or "", "parameters": t.inputSchema}} for t in result.tools]
-
-    async def call(self, name: str, arguments: dict[str, Any]) -> str:
-        started = time.perf_counter()
-        try:
-            result = await self.session.call_tool(name, arguments)
-            content = "\n".join(item.text for item in result.content if hasattr(item, "text"))
-            if result.isError:
-                raise RuntimeError(content or "MCP tool returned an error")
-            return content
-        finally:
-            self.calls.append({"name": name, "arguments": arguments, "latency_ms": (time.perf_counter() - started) * 1000})
+def _ms(start: float) -> float:
+    return round((perf_counter() - start) * 1000, 3)
 
 
-async def _stdio_context(server_command: list[str]):
-    return stdio_client(StdioServerParameters(command=server_command[0], args=server_command[1:], env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1])}))
-
-
-async def run_scenario(scenario: Scenario, *, model: str, base_url: str | None = None, api_key: str | None = None, server_command: list[str] | None = None, max_rounds: int = 6) -> dict[str, Any]:
-    command = server_command or [os.environ.get("PYTHON", "python"), "-m", "mcpbench.server"]
-    started = time.perf_counter()
-    async with AsyncExitStack() as stack:
-        read, write = await stack.enter_async_context(await _stdio_context(command))
-        session = await stack.enter_async_context(ClientSession(read, write))
-        await session.initialize()
-        tools = MCPTools(session)
-        client = AsyncOpenAI(base_url=base_url, api_key=api_key or os.environ.get("OPENAI_API_KEY", "offline"))
-        messages: list[dict[str, Any]] = [{"role": "user", "content": scenario.prompt}]
-        model_calls = 0
-        usage = {"prompt_tokens": 0, "completion_tokens": 0}
-        for _ in range(max_rounds):
-            response = await client.chat.completions.create(model=model, messages=messages, tools=await tools.list(), tool_choice="auto")
-            model_calls += 1
-            choice = response.choices[0]
-            if response.usage:
-                usage["prompt_tokens"] += response.usage.prompt_tokens or 0
-                usage["completion_tokens"] += response.usage.completion_tokens or 0
-            msg = choice.message
-            assistant: dict[str, Any] = {"role": "assistant", "content": msg.content}
-            if msg.tool_calls:
-                assistant["tool_calls"] = [{"id": call.id, "type": "function", "function": {"name": call.function.name, "arguments": call.function.arguments}} for call in msg.tool_calls]
-            messages.append(assistant)
-            if not msg.tool_calls:
-                break
-            async def execute(call: Any) -> tuple[str, str, str]:
-                name = call.function.name
-                try:
-                    args = json.loads(call.function.arguments or "{}")
-                    output = await tools.call(name, args)
-                except Exception as exc:
-                    output = json.dumps({"error": str(exc)})
-                return call.id, name, output
-            results = await asyncio.gather(*(execute(call) for call in msg.tool_calls))
-            messages.extend({"role": "tool", "tool_call_id": call_id, "content": output} for call_id, _, output in results)
-        called = [record["name"] for record in tools.calls]
-        requested = list(scenario.expected_tools)
-        selection_ok = all(name in called for name in requested) and all(name not in called for name in scenario.forbidden_tools)
-        args_ok = all(any(record["name"] == name and all(record["arguments"].get(k) == v for k, v in scenario.expected_args.items()) for record in tools.calls) for name in requested)
-        sequence_ok = not scenario.expected_sequence or _contains_subsequence(called, scenario.expected_sequence)
-        success = selection_ok and args_ok and sequence_ok
-        cost = _estimate_cost(usage, os.environ.get("MCPBENCH_INPUT_USD_PER_MILLION"), os.environ.get("MCPBENCH_OUTPUT_USD_PER_MILLION"))
-        return {"scenario": scenario.id, "success": success, "selection_ok": selection_ok, "arguments_ok": args_ok, "sequence_ok": sequence_ok, "tool_calls": tools.calls, "tool_call_names": called, "model_calls": model_calls, "usage": usage, "estimated_cost_usd": cost, "elapsed_ms": (time.perf_counter() - started) * 1000, "answer": messages[-1].get("content") if messages else None}
-
-
-def _contains_subsequence(actual: list[str], expected: tuple[str, ...]) -> bool:
-    pos = 0
-    for name in actual:
-        if pos < len(expected) and name == expected[pos]:
-            pos += 1
-    return pos == len(expected)
-
-
-def _estimate_cost(usage: dict[str, int], input_rate: str | None, output_rate: str | None) -> float | None:
-    if input_rate is None or output_rate is None:
+def _estimate_cost(
+    usage: dict[str, int] | None, input_rate: str | None, output_rate: str | None
+) -> float | None:
+    if input_rate is None or output_rate is None or usage is None:
         return None
-    return (usage["prompt_tokens"] * float(input_rate) + usage["completion_tokens"] * float(output_rate)) / 1_000_000
+    rates = float(input_rate), float(output_rate)
+    if any(not math.isfinite(rate) or rate < 0 for rate in rates):
+        raise ValueError("USD rates must be finite and nonnegative")
+    return (usage["prompt_tokens"] * rates[0] + usage["completion_tokens"] * rates[1]) / 1_000_000
 
 
-async def run_all(**kwargs: Any) -> dict[str, Any]:
-    results = [await run_scenario(scenario, **kwargs) for scenario in SCENARIOS]
-    return {"results": results, "summary": {"scenarios": len(results), "passed": sum(item["success"] for item in results), "success_rate": sum(item["success"] for item in results) / len(results) if results else 0, "tool_calls": sum(len(item["tool_calls"]) for item in results), "elapsed_ms": sum(item["elapsed_ms"] for item in results), "estimated_cost_usd": None if any(item["estimated_cost_usd"] is None for item in results) else sum(item["estimated_cost_usd"] for item in results)}}
+async def _execute(session: ClientSession, call: Any, turn: int, tracer: Tracer) -> dict:
+    name = call.function.name
+    started = perf_counter()
+    error = None
+    with tracer.start_as_current_span(
+        "execute_tool",
+        attributes={
+            "gen_ai.tool.name": name,
+            "mcpbench.round": turn,
+        },
+        **SPAN_OPTIONS,
+    ) as span:
+        try:
+            arguments = json.loads(call.function.arguments)
+        except (TypeError, json.JSONDecodeError):
+            arguments = None
+        if not isinstance(arguments, dict):
+            arguments = None
+            error = "Expected a JSON object for tool arguments"
+            output = json.dumps({"error": error})
+        else:
+            result = await session.call_tool(name, arguments)
+            output = "\n".join(item.text for item in result.content if item.type == "text")
+            if result.isError:
+                error = output or "MCP tool failed"
+                output = json.dumps({"error": error})
+        span.set_attribute("mcpbench.tool_error", error is not None)
+    return {
+        "name": name,
+        "round": turn,
+        "arguments": arguments,
+        "error": error,
+        "output": output,
+        "latency_ms": _ms(started),
+    }
+
+
+async def _conversation(
+    scenario: Scenario,
+    client: AsyncOpenAI,
+    model: str,
+    session: ClientSession,
+    tracer: Tracer,
+    max_rounds: int,
+) -> dict:
+    await session.initialize()
+    tools = [
+        {
+            "type": "function",
+            "function": {
+                "name": t.name,
+                "description": t.description or "",
+                "parameters": t.inputSchema,
+            },
+        }
+        for t in (await session.list_tools()).tools
+    ]
+    messages = [{"role": "user", "content": scenario.prompt}]
+    calls, turns = [], []
+    usage = {"prompt_tokens": 0, "completion_tokens": 0}
+    answer = None
+    stop = "round_limit"
+    for turn in range(1, max_rounds + 1):
+        started = perf_counter()
+        with tracer.start_as_current_span(
+            "chat",
+            attributes={
+                "gen_ai.request.model": model,
+                "mcpbench.round": turn,
+            },
+            **SPAN_OPTIONS,
+        ) as span:
+            response = await client.chat.completions.create(
+                model=model,
+                messages=messages,
+                tools=tools,
+                tool_choice="auto",
+                temperature=0,
+                max_tokens=MAX_TOKENS,
+            )
+            latency = _ms(started)
+            choice = response.choices[0]
+            msg = choice.message
+            tokens = response.usage
+            if not tokens or tokens.prompt_tokens is None or tokens.completion_tokens is None:
+                usage = None
+            else:
+                span.set_attribute("gen_ai.usage.input_tokens", tokens.prompt_tokens)
+                span.set_attribute("gen_ai.usage.output_tokens", tokens.completion_tokens)
+                if usage is not None:
+                    usage["prompt_tokens"] += tokens.prompt_tokens
+                    usage["completion_tokens"] += tokens.completion_tokens
+        turns.append(
+            {
+                "latency_ms": latency,
+                "choice": choice.model_dump(exclude_none=True),
+                "usage": tokens.model_dump(exclude_none=True) if tokens else None,
+            }
+        )
+        if not msg.tool_calls or choice.finish_reason in ("length", "content_filter"):
+            stop = choice.finish_reason
+            if stop == "stop":
+                answer = msg.content
+            break
+        messages.append(
+            {
+                "role": "assistant",
+                "content": msg.content,
+                "tool_calls": [
+                    {
+                        "id": c.id,
+                        "type": "function",
+                        "function": {
+                            "name": c.function.name,
+                            "arguments": c.function.arguments,
+                        },
+                    }
+                    for c in msg.tool_calls
+                ],
+            }
+        )
+        # gather preserves emission order even if the server completes calls out of order.
+        batch = await asyncio.gather(*(_execute(session, c, turn, tracer) for c in msg.tool_calls))
+        calls.extend(batch)
+        messages.extend(
+            {"role": "tool", "tool_call_id": c.id, "content": record["output"]}
+            for c, record in zip(msg.tool_calls, batch, strict=True)
+        )
+    return {
+        "scenario": scenario.id,
+        "category": scenario.category,
+        "prompt": scenario.prompt,
+        "expected_calls": [asdict(call) for call in scenario.expected_calls],
+        "expected_answer": scenario.expected_answer,
+        "answer": answer,
+        "stop": stop,
+        "turns": turns,
+        "tool_calls": calls,
+        "model_calls": len(turns),
+        "usage": usage,
+        **score(scenario, calls, answer),
+    }
+
+
+def summarize(rows: list[dict]) -> dict:
+    passed = sum(row["success"] for row in rows)
+    costs = [row["estimated_cost_usd"] for row in rows]
+    total = None if None in costs else sum(costs)
+    return {
+        "scenarios": len(rows),
+        "passed": passed,
+        "success_rate": passed / len(rows),
+        "tool_calls": sum(len(row["tool_calls"]) for row in rows),
+        "model_calls": sum(row["model_calls"] for row in rows),
+        "elapsed_ms": round(sum(row["elapsed_ms"] for row in rows), 3),
+        "estimated_cost_usd": total,
+        "estimated_usd_per_success": total / passed if passed and total is not None else None,
+    }
+
+
+async def _run(
+    cases: tuple[Scenario, ...],
+    *,
+    model: str,
+    base_url: str | None = None,
+    api_key: str | None = None,
+    server_command: list[str] | None = None,
+    max_rounds: int = 4,
+    trace: Path | None = None,
+) -> dict:
+    if max_rounds < 1:
+        raise ValueError("max_rounds must be positive")
+    rates = (os.getenv("MCPBENCH_INPUT_USD_PER_MILLION"), os.getenv("MCPBENCH_OUTPUT_USD_PER_MILLION"))
+    _estimate_cost({"prompt_tokens": 0, "completion_tokens": 0}, *rates)
+    command = server_command or [sys.executable, "-m", "mcpbench.server"]
+    # Let the SDK use its environment allowlist, never forward provider credentials.
+    params = StdioServerParameters(command=command[0], args=command[1:])
+    rows = []
+    timestamp = datetime.now(timezone.utc).isoformat()
+    async with AsyncOpenAI(
+        base_url=base_url or os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:8080/v1"),
+        api_key=api_key or os.getenv("OPENAI_API_KEY", "local"),
+        max_retries=0,
+        timeout=60,
+    ) as client:
+        with tracing(trace) as tracer:
+            for case in cases:
+                with tracer.start_as_current_span(
+                    "scenario",
+                    attributes={
+                        "mcpbench.scenario": case.id,
+                        "gen_ai.request.model": model,
+                    },
+                    **SPAN_OPTIONS,
+                ) as span:
+                    started = perf_counter()
+                    async with (
+                        stdio_client(params) as (read, write),
+                        ClientSession(read, write) as session,
+                    ):
+                        row = await _conversation(case, client, model, session, tracer, max_rounds)
+                        row["elapsed_ms"] = _ms(started)
+                    span.set_attribute("mcpbench.success", row["success"])
+                    row["estimated_cost_usd"] = _estimate_cost(row["usage"], *rates)
+                    rows.append(row)
+    return {
+        "version": __version__,
+        "model": model,
+        "started_utc": timestamp,
+        "settings": {
+            "temperature": 0,
+            "max_tokens": MAX_TOKENS,
+            "max_rounds": max_rounds,
+            "input_usd_per_million": rates[0],
+            "output_usd_per_million": rates[1],
+        },
+        "results": rows,
+        "summary": summarize(rows),
+    }
+
+
+async def run_all(**kwargs: Any) -> dict:
+    return await _run(SCENARIOS, **kwargs)
+
+
+async def run_scenario(scenario: Scenario, **kwargs: Any) -> dict:
+    return (await _run((scenario,), **kwargs))["results"][0]

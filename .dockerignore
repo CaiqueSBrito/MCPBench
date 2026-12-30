@@ -14,3 +14,7 @@ __pycache__/
 /cases.jsonl
 .git/
 .github/
+*.jsonl
+runs/
+comparison.html
+local-runs/

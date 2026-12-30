@@ -12,3 +12,6 @@ __pycache__/
 /trace.json
 /heatmap.html
 /cases.jsonl
+*.jsonl
+/comparison.html
+/local-runs/
